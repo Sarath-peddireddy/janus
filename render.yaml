@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: janus
+    runtime: python
+    plan: free
+    buildCommand: |
+      cd frontend && npm ci && npm run build
+      cd ../backend && pip install -r requirements.txt
+    startCommand: cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: COHERE_API_KEY
+        sync: false
+      - key: COHERE_CHAT_MODEL
+        value: command-a-03-2025
+      - key: JWT_SECRET
+        generateValue: true
+      - key: STORAGE_PATH
+        value: ./storage/documents
+      - key: CHROMA_PERSIST_PATH
+        value: ./storage/chroma
+      - key: SQLITE_PATH
+        value: ./storage/app.db
+      - key: EMBEDDING_MODEL
+        value: all-MiniLM-L6-v2
+      - key: CORS_ORIGINS
+        value: ""

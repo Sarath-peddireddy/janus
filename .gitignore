@@ -1,0 +1,34 @@
+# --- Secrets: never commit real environment values ---
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# --- Backend (Python) ---
+backend/.venv/
+**/__pycache__/
+*.pyc
+*.pyo
+
+# Runtime data: uploaded files, the vector store, and the SQLite DB are
+# instance-specific, not source -- committing them would also mean
+# committing whatever documents get uploaded during testing.
+backend/storage/documents/*
+!backend/storage/documents/.gitkeep
+backend/storage/chroma/
+backend/storage/app.db
+
+# --- Frontend (Node/Vite) ---
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+
+# --- Editor / OS ---
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- AI tooling (local only, not part of the shipped project) ---
+.claude/

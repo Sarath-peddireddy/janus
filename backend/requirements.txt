@@ -1,0 +1,16 @@
+fastapi
+uvicorn[standard]
+sqlalchemy
+pydantic
+pydantic-settings
+email-validator
+python-jose[cryptography]
+bcrypt
+python-multipart
+python-dotenv
+chromadb
+sentence-transformers
+pypdf
+python-docx
+cohere
+requests

@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+/* Ink & Cobalt design tokens. Dark mode is class-based (`.dark` on <html>),
+   not media-query-only, so the app can offer a manual theme toggle. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-bg: #fafafa;
+  --color-surface: #ffffff;
+  --color-surface-raised: #ffffff;
+  --color-ink: #1b1e27;
+  --color-ink-muted: #5b6070;
+  --color-ink-faint: #8a8fa0;
+  --color-border: #e4e5ea;
+  --color-border-strong: #cbcdd6;
+  --color-accent: #2451eb;
+  --color-accent-ink: #ffffff;
+  --color-accent-wash: #eaeffe;
+
+  --color-success: #157f3c;
+  --color-success-wash: #e5f5ea;
+  --color-warning: #b8730a;
+  --color-warning-wash: #fbf0de;
+  --color-critical: #c0342c;
+  --color-critical-wash: #fbeae9;
+
+  --font-sans: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SF Mono", Consolas, monospace;
+}
+
+.dark {
+  --color-bg: #10131a;
+  --color-surface: #171b23;
+  --color-surface-raised: #1e232c;
+  --color-ink: #e9eaee;
+  --color-ink-muted: #9ba0af;
+  --color-ink-faint: #666c7c;
+  --color-border: #262b36;
+  --color-border-strong: #343a48;
+  --color-accent: #6e8cff;
+  --color-accent-ink: #0b0e16;
+  --color-accent-wash: #1b2440;
+
+  --color-success: #34c766;
+  --color-success-wash: #113322;
+  --color-warning: #e0a233;
+  --color-warning-wash: #3a2c10;
+  --color-critical: #f0564a;
+  --color-critical-wash: #3a1512;
+}
+
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
